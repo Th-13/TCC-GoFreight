@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GoFreight Tracker</title>
+    <link rel="stylesheet" href="Estilizaçao.css" />
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-badge">G</div>
+                <div>
+                    <p class="brand-name">GoFreight</p>
+                    <span class="brand-subtitle">Painel operacional</span>
+                </div>
+            </div>
+
+            <div class="search-box">
+                <span>🔎</span>
+                <input type="text" placeholder="Buscar rota, veículo ou endereço" />
+            </div>
+
+            <div class="top-actions">
+                <button class="action-pill active">Rastreio ativo</button>
+                <button class="action-pill">Relatório</button>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <aside class="sidebar">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <h2>Frota</h2>
+                        <span class="status-online">18 ativos</span>
+                    </div>
+
+                    <div class="truck-card active" data-filter="ativo">
+                        <div class="truck-meta">
+                            <div>
+                                <strong>CF-2048</strong>
+                                <small>Entrega - Centro</small>
+                            </div>
+                            <span class="dot"></span>
+                        </div>
+                        <div class="truck-stats">
+                            <span>Velocidade: 62 km/h</span>
+                            <span>ETA: 08 min</span>
+                        </div>
+                    </div>
+
+                    <div class="truck-card alert" data-filter="alerta">
+                        <div class="truck-meta">
+                            <div>
+                                <strong>PG-9901</strong>
+                                <small>Manutenção programada</small>
+                            </div>
+                            <span class="dot"></span>
+                        </div>
+                        <div class="truck-stats">
+                            <span>Status: Atenção</span>
+                            <span>Rev. 14 min</span>
+                        </div>
+                    </div>
+
+                    <div class="truck-card" data-filter="ativo">
+                        <div class="truck-meta">
+                            <div>
+                                <strong>TR-7714</strong>
+                                <small>Coleta - Porto</small>
+                            </div>
+                            <span class="dot"></span>
+                        </div>
+                        <div class="truck-stats">
+                            <span>Velocidade: 45 km/h</span>
+                            <span>ETA: 22 min</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-card summary-card">
+                    <div class="summary-head">
+                        <h3>Detalhes da viagem</h3>
+                        <span class="status-pill small">Em rota</span>
+                    </div>
+
+                    <div class="summary-grid">
+                        <div>
+                            <small>Tempo de chegada</small>
+                            <strong>08 min</strong>
+                        </div>
+                        <div>
+                            <small>Valor do frete</small>
+                            <strong>R$ 2.480</strong>
+                        </div>
+                        <div>
+                            <small>Despesas</small>
+                            <strong>R$ 690</strong>
+                        </div>
+                        <div>
+                            <small>Valor bruto</small>
+                            <strong>R$ 3.170</strong>
+                        </div>
+                    </div>
+
+                    <button class="emergency-btn" type="button" onclick="window.location.href='tel:+551130000000'">
+                        🚨 Emergência: ligar para a empresa
+                    </button>
+                </div>
+
+                <div class="panel-card mini-grid">
+                    <div>
+                        <small>Km percorridos</small>
+                        <strong>1.248</strong>
+                    </div>
+                    <div>
+                        <small>Entregas</small>
+                        <strong>32</strong>
+                    </div>
+                    <div>
+                        <small>Combustível</small>
+                        <strong>78%</strong>
+                    </div>
+                    <div>
+                        <small>Rotas</small>
+                        <strong>07</strong>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="map-stage">
+                <div class="map-toolbar">
+                    <button class="map-chip active" data-filter="ativo">Ativos</button>
+                    <button class="map-chip" data-filter="alerta">Alertas</button>
+                    <button class="map-chip" data-filter="todos">Todos</button>
+                </div>
+
+                <div class="map-canvas">
+                    <iframe
+                        title="Mapa de localização"
+                        class="map-embed"
+                        loading="lazy"
+                        allowfullscreen
+                        referrerpolicy="no-referrer-when-downgrade"
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=-46.8%2C-23.8%2C-46.4%2C-23.4&layer=mapnik&marker=-23.61%2C-46.66">
+                    </iframe>
+
+                    <div class="control-card">
+                        <span class="status-pill">Operação em tempo real</span>
+                        <h1>Rota do corredor central</h1>
+                        <p>Tempo estimado de chegada: 08 min • Último envio confirmado às 15:42</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="Interatividade.script.js"></script>
+</body>
+</html>

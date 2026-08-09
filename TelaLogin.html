@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GoFreight Login</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #1b50a0, #134d83);
+            color: #091d49;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 980px;
+            background: #eeebeb;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 22px 70px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero {
+            padding: 32px;
+            background: linear-gradient(180deg, #edeff1, #eef5ff);
+            border-bottom: 1px solid #d8e4fa;
+        }
+
+        .hero h1 {
+            margin: 0 0 8px;
+            font-size: 30px;
+            color: #123a63;
+        }
+
+        .hero p {
+            margin: 0;
+            color: #5a7089;
+            line-height: 1.6;
+        }
+
+        .auth-content {
+            padding: 26px 32px 32px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            border: none;
+            background: #e8efff;
+            color: #24406d;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            color: #fff;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: 700;
+            font-size: 14px;
+            color: #243b53;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid #bed0ea;
+            background: #f9fbff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .btn {
+            border: none;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            opacity: 0.96;
+        }
+
+        .secondary {
+            background: #e8eefb;
+            color: #25416b;
+        }
+
+        .helper {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #5b7090;
+        }
+
+        .helper a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .remember-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 4px;
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .remember-row input {
+            width: 18px;
+            height: 18px;
+        }
+
+        .transportadora-fields,
+        .autonomo-fields {
+            display: none;
+            grid-column: 1 / -1;
+            padding: 18px;
+            border: 1px solid #d0e2fb;
+            border-radius: 16px;
+            background: #f6faff;
+        }
+
+        .transportadora-fields.active,
+        .autonomo-fields.active {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .section-title {
+            margin: 0 0 6px;
+            color: #0f4e9d;
+            font-size: 17px;
+            grid-column: 1 / -1;
+        }
+
+        .document-list {
+            margin: 0;
+            padding-left: 18px;
+            color: #455671;
+            grid-column: 1 / -1;
+        }
+
+        .document-list li {
+            margin-bottom: 6px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 760px) {
+            .form-grid,
+            .autonomo-fields.active {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-card">
+        <div class="hero">
+            <h1>GoFreight</h1>
+            <p>Entre na sua conta ou cadastre-se como cliente, transportadora ou autônomo para acompanhar a frota em tempo real.</p>
+        </div>
+
+        <div class="auth-content">
+            <div class="tabs">
+                <button type="button" class="tab-btn active" data-tab="login">Entrar</button>
+                <button type="button" class="tab-btn" data-tab="register">Cadastrar</button>
+            </div>
+
+            <form id="loginForm" class="form-grid">
+                <div class="form-group full">
+                    <label for="loginEmail">E-mail</label>
+                    <input type="email" id="loginEmail" placeholder="Digite seu e-mail" required>
+                </div>
+
+                <div class="form-group full">
+                    <label for="loginSenha">Senha</label>
+                    <input type="password" id="loginSenha" placeholder="Digite sua senha" required>
+                </div>
+
+                <div class="form-group full remember-row">
+                    <input type="checkbox" id="rememberUser" />
+                    <label for="rememberUser">Lembrar meu usuário e senha</label>
+                </div>
+
+                <button type="submit" class="btn full">Entrar</button>
+
+                <div class="helper full">
+                    <a href="#" id="recoverLink">Esqueci minha senha</a>
+                </div>
+            </form>
+
+            <form id="registerForm" class="form-grid hidden" novalidate>
+                <div class="form-group">
+                    <label for="nome">Nome completo</label>
+                    <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" placeholder="Crie uma senha" minlength="6" required>
+                </div>
+
+                <div class="form-group full">
+                    <label for="categoria">Categoria</label>
+                    <select id="categoria" name="categoria" required>
+                        <option value="">Selecione uma categoria</option>
+                        <option value="Transportadora">Transportadora</option>
+                        <option value="Autonomo">Autônomo</option>
+                    </select>
+                </div>
+
+                <div class="autonomo-fields" id="autonomoFields">
+                    <h2 class="section-title">Dados pessoais e profissionais</h2>
+
+                    <div class="form-group">
+                        <label for="cnh">CNH</label>
+                        <input type="text" id="cnh" name="cnh" placeholder="Categoria correta para o tipo de caminhão" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ear">EAR (Exerce Atividade Remunerada)</label>
+                        <input type="text" id="ear" name="ear" placeholder="Número ou observação do EAR impresso na CNH" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cpf">CPF</label>
+                        <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rg">RG</label>
+                        <input type="text" id="rg" name="rg" placeholder="Registro Geral" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="placaVeiculo">Placa do veículo</label>
+                        <input type="text" id="placaVeiculo" name="placaVeiculo" placeholder="Placa do caminhão" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="crvl">CRVL</label>
+                        <input type="text" id="crvl" name="crvl" placeholder="CRVL do veículo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tipoVeiculo">Tipo de veículo</label>
+                        <input type="text" id="tipoVeiculo" name="tipoVeiculo" placeholder="Ex.: caminhão, bitruck, carreta" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="carroceria">Carroceria</label>
+                        <input type="text" id="carroceria" name="carroceria" placeholder="Ex.: baú, sider, graneleiro" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="capacidadeCarga">Capacidade de carga</label>
+                        <input type="text" id="capacidadeCarga" name="capacidadeCarga" placeholder="Ex.: 18 toneladas" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="endereco">Comprovante de endereço</label>
+                        <input type="file" id="endereco" name="endereco" accept="image/*,.pdf" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="toxicológico">Exame toxicológico</label>
+                        <input type="file" id="toxicológico" name="toxicológico" accept="image/*,.pdf" required>
+                    </div>
+
+                    <ul class="document-list">
+                        <li>CNH com categoria correta para o tipo de caminhão.</li>
+                        <li>CNH com o EAR impresso.</li>
+                        <li>CPF e RG para validação civil e cadastral.</li>
+                        <li>Placa do veículo, CRVL, tipo de veículo e carroceria.</li>
+                        <li>Capacidade de carga informada corretamente.</li>
+                        <li>Comprovante de endereço recente.</li>
+                        <li>Exame toxicológico válido.</li>
+                    </ul>
+                </div>
+
+                <div class="transportadora-fields" id="transportadoraFields">
+                    <h2 class="section-title">Dados da transportadora</h2>
+
+                    <div class="form-group">
+                        <label for="cnpl">CNPL ativo com CNAE</label>
+                        <input type="text" id="cnpl" name="cnpl" placeholder="Número do CNPL e CNAE" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="razaoSocial">Razão social</label>
+                        <input type="text" id="razaoSocial" name="razaoSocial" placeholder="Razão social da empresa" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nomeFantasia">Nome fantasia</label>
+                        <input type="text" id="nomeFantasia" name="nomeFantasia" placeholder="Nome fantasia da empresa" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inscricaoEstadual">Inscrição estadual</label>
+                        <input type="text" id="inscricaoEstadual" name="inscricaoEstadual" placeholder="Inscrição estadual" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="enderecoEmpresa">Endereço completo com CEP</label>
+                        <input type="text" id="enderecoEmpresa" name="enderecoEmpresa" placeholder="Rua, número, bairro, cidade, estado, CEP" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emailCorporativo">E-mail corporativo</label>
+                        <input type="email" id="emailCorporativo" name="emailCorporativo" placeholder="contato@empresa.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefoneEmpresa">Telefone / WhatsApp</label>
+                        <input type="tel" id="telefoneEmpresa" name="telefoneEmpresa" placeholder="(11) 99999-9999" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cpfRepresentante">CPF do representante legal</label>
+                        <input type="text" id="cpfRepresentante" name="cpfRepresentante" placeholder="CPF do responsável" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nomeRepresentante">Nome completo do representante</label>
+                        <input type="text" id="nomeRepresentante" name="nomeRepresentante" placeholder="Nome do responsável legal" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="rntrc">RNTRC</label>
+                        <input type="text" id="rntrc" name="rntrc" placeholder="Número do RNTRC" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="comprovanteFiscal">Comprovante de regularidade fiscal</label>
+                        <input type="file" id="comprovanteFiscal" name="comprovanteFiscal" accept="image/*,.pdf" required>
+                    </div>
+
+                    <ul class="document-list">
+                        <li>CNPL ativo com CNAE.</li>
+                        <li>Razão social e nome fantasia da empresa.</li>
+                        <li>Inscrição estadual e endereço completo com CEP.</li>
+                        <li>E-mail corporativo e telefone/WhatsApp.</li>
+                        <li>CPF e nome completo do representante legal ou responsável.</li>
+                        <li>RNTRC e comprovante de regularidade fiscal.</li>
+                    </ul>
+                </div>
+
+                <button type="submit" class="btn full">Cadastrar</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const recoverLink = document.getElementById('recoverLink');
+        const categoria = document.getElementById('categoria');
+        const autonomoFields = document.getElementById('autonomoFields');
+        const transportadoraFields = document.getElementById('transportadoraFields');
+        const cpfInput = document.getElementById('cpf');
+        const telefoneInput = document.getElementById('telefone');
+        const telefoneEmpresaInput = document.getElementById('telefoneEmpresa');
+        const cpfRepresentanteInput = document.getElementById('cpfRepresentante');
+        const rememberUser = document.getElementById('rememberUser');
+        const loginEmail = document.getElementById('loginEmail');
+        const loginSenha = document.getElementById('loginSenha');
+
+        function toggleTab(tab) {
+            const isLogin = tab === 'login';
+            loginForm.classList.toggle('hidden', !isLogin);
+            registerForm.classList.toggle('hidden', isLogin);
+            tabButtons.forEach((button) => {
+                button.classList.toggle('active', button.dataset.tab === tab);
+            });
+        }
+
+        tabButtons.forEach((button) => {
+            button.addEventListener('click', () => toggleTab(button.dataset.tab));
+        });
+
+        function toggleCategoriaFields() {
+            const value = categoria.value;
+            const isAutonomo = value === 'Autonomo';
+            const isTransportadora = value === 'Transportadora';
+
+            autonomoFields.classList.toggle('active', isAutonomo);
+            transportadoraFields.classList.toggle('active', isTransportadora);
+
+            const autonomoInputs = autonomoFields.querySelectorAll('input');
+            autonomoInputs.forEach((field) => {
+                field.required = isAutonomo;
+            });
+
+            const transportadoraInputs = transportadoraFields.querySelectorAll('input');
+            transportadoraInputs.forEach((field) => {
+                field.required = isTransportadora;
+            });
+        }
+
+        categoria.addEventListener('change', toggleCategoriaFields);
+        toggleCategoriaFields();
+
+        function validarCPF(cpf) {
+            cpf = cpf.replace(/\D/g, '');
+            if (cpf.length !== 11) return false;
+            return cpf !== '00000000000';
+        }
+
+        telefoneInput.addEventListener('input', function () {
+            this.value = this.value.replace(/[^0-9()\-\s]/g, '').slice(0, 15);
+        });
+
+        telefoneEmpresaInput.addEventListener('input', function () {
+            this.value = this.value.replace(/[^0-9()\-\s]/g, '').slice(0, 15);
+        });
+
+        cpfInput.addEventListener('input', function () {
+            this.value = this.value.replace(/\D/g, '').slice(0, 11);
+        });
+
+        cpfRepresentanteInput.addEventListener('input', function () {
+            this.value = this.value.replace(/\D/g, '').slice(0, 11);
+        });
+
+        function getAccounts() {
+            try {
+                return JSON.parse(localStorage.getItem('gofreightAccounts') || '[]');
+            } catch {
+                return [];
+            }
+        }
+
+        function saveAccounts(accounts) {
+            localStorage.setItem('gofreightAccounts', JSON.stringify(accounts));
+        }
+
+        function saveRememberedUser(email, nome, remember) {
+            if (remember) {
+                localStorage.setItem('gofreightRememberedUser', JSON.stringify({ email, nome }));
+            } else {
+                localStorage.removeItem('gofreightRememberedUser');
+            }
+        }
+
+        function loadRememberedUser() {
+            const data = localStorage.getItem('gofreightRememberedUser');
+            if (!data) return;
+
+            try {
+                const saved = JSON.parse(data);
+                if (saved && saved.email) {
+                    loginEmail.value = saved.email;
+                    rememberUser.checked = true;
+                    if (saved.nome) {
+                        loginSenha.focus();
+                    }
+                }
+            } catch (error) {
+                console.error('Erro ao carregar usuário salvo', error);
+            }
+        }
+
+        loadRememberedUser();
+
+        loginForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            const email = loginEmail.value.trim().toLowerCase();
+            const senha = loginSenha.value.trim();
+            const accounts = getAccounts();
+            const user = accounts.find((item) => item.email === email && item.senha === senha);
+
+            if (!user) {
+                alert('E-mail ou senha inválidos.');
+                return;
+            }
+
+            saveRememberedUser(email, user.nome, rememberUser.checked);
+            alert('Login realizado com sucesso!');
+            window.location.href = 'Interface.index.html';
+        });
+
+        registerForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            if (!registerForm.checkValidity()) {
+                registerForm.reportValidity();
+                return;
+            }
+
+            const account = {
+                nome: document.getElementById('nome').value.trim(),
+                email: document.getElementById('email').value.trim().toLowerCase(),
+                telefone: document.getElementById('telefone').value.trim(),
+                senha: document.getElementById('senha').value.trim(),
+                categoria: categoria.value,
+                cnh: document.getElementById('cnh').value.trim(),
+                ear: document.getElementById('ear').value.trim(),
+                cpf: document.getElementById('cpf').value.trim(),
+                rg: document.getElementById('rg').value.trim(),
+                placaVeiculo: document.getElementById('placaVeiculo')?.value.trim() || '',
+                crvl: document.getElementById('crvl')?.value.trim() || '',
+                tipoVeiculo: document.getElementById('tipoVeiculo')?.value.trim() || '',
+                carroceria: document.getElementById('carroceria')?.value.trim() || '',
+                capacidadeCarga: document.getElementById('capacidadeCarga')?.value.trim() || '',
+                endereco: document.getElementById('endereco').files[0]?.name || '',
+                tox: document.getElementById('toxicológico').files[0]?.name || '',
+                cnpl: document.getElementById('cnpl')?.value.trim() || '',
+                razaoSocial: document.getElementById('razaoSocial')?.value.trim() || '',
+                nomeFantasia: document.getElementById('nomeFantasia')?.value.trim() || '',
+                inscricaoEstadual: document.getElementById('inscricaoEstadual')?.value.trim() || '',
+                enderecoEmpresa: document.getElementById('enderecoEmpresa')?.value.trim() || '',
+                emailCorporativo: document.getElementById('emailCorporativo')?.value.trim() || '',
+                telefoneEmpresa: document.getElementById('telefoneEmpresa')?.value.trim() || '',
+                cpfRepresentante: document.getElementById('cpfRepresentante')?.value.trim() || '',
+                nomeRepresentante: document.getElementById('nomeRepresentante')?.value.trim() || '',
+                rntrc: document.getElementById('rntrc')?.value.trim() || '',
+                comprovanteFiscal: document.getElementById('comprovanteFiscal')?.files[0]?.name || ''
+            };
+
+            if (account.categoria === 'Autonomo') {
+                if (!validarCPF(account.cpf)) {
+                    alert('CPF inválido. Verifique os dados antes de continuar.');
+                    cpfInput.focus();
+                    return;
+                }
+
+                if (!account.endereco || !account.tox) {
+                    alert('Envie o comprovante de endereço e o exame toxicológico para concluir o cadastro.');
+                    return;
+                }
+            }
+
+            if (account.categoria === 'Transportadora') {
+                if (!validarCPF(account.cpfRepresentante)) {
+                    alert('CPF do representante legal inválido.');
+                    cpfRepresentanteInput.focus();
+                    return;
+                }
+
+                if (!account.comprovanteFiscal) {
+                    alert('Envie o comprovante de regularidade fiscal para concluir o cadastro.');
+                    return;
+                }
+            }
+
+            const accounts = getAccounts();
+            const exists = accounts.some((item) => item.email === account.email);
+            if (exists) {
+                alert('Este e-mail já está cadastrado.');
+                return;
+            }
+
+            accounts.push(account);
+            saveAccounts(accounts);
+            alert('Cadastro realizado com sucesso!');
+            registerForm.reset();
+            toggleCategoriaFields();
+            toggleTab('login');
+        });
+
+        recoverLink.addEventListener('click', function (event) {
+            event.preventDefault();
+            const email = prompt('Digite o e-mail da sua conta:');
+            if (!email) return;
+
+            const accounts = getAccounts();
+            const user = accounts.find((item) => item.email === email.trim().toLowerCase());
+            if (!user) {
+                alert('Nenhuma conta encontrada com esse e-mail.');
+                return;
+            }
+
+            const novaSenha = prompt('Digite a nova senha:');
+            if (!novaSenha || novaSenha.length < 6) {
+                alert('A nova senha deve ter pelo menos 6 caracteres.');
+                return;
+            }
+
+            user.senha = novaSenha;
+            saveAccounts(accounts);
+            saveRememberedUser(user.email, user.nome, rememberUser.checked);
+            alert('Senha alterada com sucesso!');
+        });
+    </script>
+</body>
+</html>
